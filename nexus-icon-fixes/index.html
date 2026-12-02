@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS ICON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Monochrome Canvas: Clear Tom Welling Edit + B&W Light-Blades + ENHANCED EDIT Watermark + Film Grain -->
+  <div class="mono-bg" aria-hidden="true">
+    <video id="bgVideo" autoplay muted playsinline loop preload="auto">
+      <source src="assets/bg-edit-clean.mp4" type="video/mp4" />
+    </video>
+    <div class="aurora-field">
+      <div class="light-blade blade-1"></div>
+      <div class="light-blade blade-2"></div>
+      <div class="light-blade blade-3"></div>
+    </div>
+    <div class="bg-watermark-wrap">
+      <div class="bg-watermark">ENHANCED EDIT</div>
+      <div class="bg-watermark bg-watermark-sub">ENHANCED EDIT</div>
+    </div>
+    <div class="bg-scrim"></div>
+    <svg class="film-grain" width="100%" height="100%">
+      <filter id="bwGrainFilter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#bwGrainFilter)" />
+    </svg>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- Background YouTube Audio Player (Hidden) -->
+  <div class="yt-audio-host" aria-hidden="true">
+    <div id="ytAudioPlayer"></div>
+  </div>
+
+  <!-- Floating Translucent Pill Navbar + Scroll Progress Line -->
+  <header class="nav-wrap">
+    <div class="navbar">
+      <!-- Top-Left: NEXUS ICON Logo + Wordmark -->
+      <a href="#top" class="brand" aria-label="NEXUS ICON">
+        <img src="assets/nexus-logo.jpg" alt="NEXUS ICON Logo" class="nav-logo" />
+        <span class="brand-title">NEXUS ICON</span>
+      </a>
+
+      <!-- Center: Category Links -->
+      <nav class="nav-filters" aria-label="Categories">
+        <button class="nav-filter-btn active" data-category="all">All</button>
+        <button class="nav-filter-btn" data-category="FPS Boosts">FPS Boosts</button>
+        <button class="nav-filter-btn" data-category="Crash Patches">Crash Patches</button>
+        <button class="nav-filter-btn" data-category="Visual Overhauls">Visual</button>
+      </nav>
+
+      <!-- Top-Right Action Buttons -->
+      <div class="nav-actions">
+        <button class="btn-sound" id="soundToggleBtn" title="Toggle Background Song">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <span id="soundBtnText">Play Song</span>
+        </button>
+
+        <button class="btn-discord" id="discordLoginBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span id="discordBtnText">Login with Discord</span>
+        </button>
+
+        <button class="btn-youtube" id="youtubeSubBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          <span id="ytBtnText">Subscribe to YT</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Minimal Monochrome Scroll Progress Line -->
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <!-- Hero -->
+    <section class="hero reveal-on-scroll">
+      <div class="hero-logo-wrap">
+        <img src="assets/nexus-logo.jpg" alt="NEXUS ICON" class="hero-logo" />
+      </div>
+      <h1 class="hero-title">NEXUS <span class="hero-accent">ICON</span></h1>
+
+      <!-- Dark-Glass Command-Bar Search & Platform Filter Panel -->
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search game..."
+            autocomplete="off"
+          />
+          <button class="search-clear" id="clearSearchBtn" title="Clear" hidden>✕</button>
+          <span class="cmd-mode-pill">Search</span>
+        </div>
+
+        <div class="platform-pills" role="group" aria-label="Platforms">
+          <button class="pill active" data-platform="ALL">All</button>
+          <button class="pill" data-platform="PC">PC</button>
+          <button class="pill" data-platform="Steam">Steam</button>
+          <button class="pill" data-platform="Epic">Epic</button>
+          <button class="pill" data-platform="Rockstar">Rockstar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Grid: Monochrome Game Logo + Title + Tactile Keycap Download Button -->
+    <section class="fixes-section">
+      <div class="fixes-grid" id="fixesGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p>No matching games found.</p>
+        <button class="btn-reset" id="resetAllFiltersBtn">Reset</button>
+      </div>
+    </section>
+
+    <!-- Supported AAA Game Logos Showcase Strip -->
+    <section class="logos-showcase reveal-on-scroll" aria-labelledby="logosTitle">
+      <div class="section-head-center">
+        <h2 class="section-heading" id="logosTitle">SUPPORTED AAA TITLES</h2>
+        <p class="section-sub-mono">VERIFIED ENGINE EMBLEMS // MONOCHROME ARCHIVE</p>
+      </div>
+      <div class="logos-strip" id="logosStrip"></div>
+    </section>
+
+    <!-- New Fixes Coming Soon Section -->
+    <section class="upcoming-section reveal-on-scroll" id="comingSoonSection" aria-labelledby="comingSoonHeading">
+      <div class="upcoming-header">
+        <h2 class="upcoming-title" id="comingSoonHeading">NEW FIXES COMING SOON</h2>
+        <p class="upcoming-subtitle">IN ACTIVE DEVELOPMENT // VERIFIED BUILDS QUEUED</p>
+      </div>
+
+      <div class="upcoming-grid" id="upcomingGrid">
+        <article class="upcoming-card reveal-on-scroll" style="--stagger: 0;">
+          <div class="upcoming-hazard" aria-hidden="true"></div>
+          <div class="upcoming-top">
+            <span class="upcoming-lock">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>LOCKED</span>
+            </span>
+            <span class="status-badge">Testing Phase</span>
+          </div>
+          <div class="upcoming-brand-row">
+            <span class="upcoming-game-logo" data-logo="gta6"></span>
+            <h3 class="upcoming-card-title">Grand Theft Auto VI — PC Day-One Optimization &amp; Stutter Patch</h3>
+          </div>
+          <button class="btn-notify" data-upcoming-id="upcoming-gta6">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span>Notify Me</span>
+          </button>
+        </article>
+
+        <article class="upcoming-card reveal-on-scroll" style="--stagger: 1;">
+          <div class="upcoming-hazard" aria-hidden="true"></div>
+          <div class="upcoming-top">
+            <span class="upcoming-lock">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>LOCKED</span>
+            </span>
+            <span class="status-badge">In Queue</span>
+          </div>
+          <div class="upcoming-brand-row">
+            <span class="upcoming-game-logo" data-logo="witcher4"></span>
+            <h3 class="upcoming-card-title">The Witcher 4 — Unreal Engine 5 Shader Compilation &amp; Frame-Gen Fix</h3>
+          </div>
+          <button class="btn-notify" data-upcoming-id="upcoming-witcher4">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span>Notify Me</span>
+          </button>
+        </article>
+
+        <article class="upcoming-card reveal-on-scroll" style="--stagger: 2;">
+          <div class="upcoming-hazard" aria-hidden="true"></div>
+          <div class="upcoming-top">
+            <span class="upcoming-lock">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>LOCKED</span>
+            </span>
+            <span class="status-badge">Benchmarking</span>
+          </div>
+          <div class="upcoming-brand-row">
+            <span class="upcoming-game-logo" data-logo="yotei"></span>
+            <h3 class="upcoming-card-title">Ghost of Yōtei PC — Ultrawide &amp; V-Sync Frame Pacing Patch</h3>
+          </div>
+          <button class="btn-notify" data-upcoming-id="upcoming-yotei">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span>Notify Me</span>
+          </button>
+        </article>
+      </div>
+
+      <!-- Minimal Monochrome Inline Request a Game Fix Bar -->
+      <form class="inline-request-bar reveal-on-scroll" id="inlineRequestForm">
+        <span class="inline-req-label">REQUEST A GAME FIX</span>
+        <input
+          type="text"
+          id="inlineRequestInput"
+          class="inline-req-input"
+          placeholder="Enter game title or crash / stutter issue..."
+          required
+          autocomplete="off"
+        />
+        <button type="submit" class="inline-req-btn">Queue Request</button>
+      </form>
+    </section>
+
+    <!-- Engine Architecture & Verification Pillars -->
+    <section class="pillars-section reveal-on-scroll" aria-labelledby="pillarsHeading">
+      <div class="section-head-center">
+        <h2 class="section-heading" id="pillarsHeading">ENGINE ARCHITECTURE</h2>
+        <p class="section-sub-mono">ZERO-COMPROMISE PIPELINE // VERIFIED DEPLOYMENTS</p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card reveal-on-scroll" style="--stagger: 0;">
+          <div class="pillar-num">01</div>
+          <h3 class="pillar-title">DX12 &amp; Vulkan Frame Pacing</h3>
+          <p class="pillar-desc">Eliminates traversal micro-hitches, pre-warms PSO shader caches, and smooths 1% low frame times under heavy GPU loads.</p>
+        </article>
+
+        <article class="pillar-card reveal-on-scroll" style="--stagger: 1;">
+          <div class="pillar-num">02</div>
+          <h3 class="pillar-title">Isolated Mod Compatibility</h3>
+          <p class="pillar-desc">Designed to coexist cleanly with ScriptHookV, REFramework, RED4ext, and custom ENB presets without heap deadlocks.</p>
+        </article>
+
+        <article class="pillar-card reveal-on-scroll" style="--stagger: 2;">
+          <div class="pillar-num">03</div>
+          <h3 class="pillar-title">SHA-256 Clean Signatures</h3>
+          <p class="pillar-desc">Every package ships with deterministic config overrides, clean rollback paths, and verified binary checksums.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Benchmark Comparison Deck -->
+    <section class="bench-section reveal-on-scroll" aria-labelledby="benchHeading">
+      <div class="section-head-center">
+        <h2 class="section-heading" id="benchHeading">BENCHMARK TELEMETRY</h2>
+        <p class="section-sub-mono">STOCK VS PATCHED // 1440P HARDWARE VERIFIED</p>
+      </div>
+
+      <div class="bench-panel">
+        <div class="bench-tabs" id="benchTabs" role="tablist" aria-label="Select game benchmark"></div>
+
+        <div class="bench-grid">
+          <div class="bench-stat-card">
+            <span class="bench-label">STOCK AVG FPS</span>
+            <strong class="bench-val muted" id="benchStockFps">--</strong>
+            <div class="bench-bar-track"><div class="bench-bar stock" id="benchStockBar"></div></div>
+          </div>
+          <div class="bench-stat-card">
+            <span class="bench-label">PATCHED AVG FPS</span>
+            <strong class="bench-val" id="benchPatchedFps">--</strong>
+            <div class="bench-bar-track"><div class="bench-bar patched" id="benchPatchedBar"></div></div>
+          </div>
+          <div class="bench-stat-card">
+            <span class="bench-label">1% LOW GAIN</span>
+            <strong class="bench-val" id="benchGainVal">--</strong>
+            <span class="bench-note" id="benchRigNote">--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="faq-section reveal-on-scroll" aria-labelledby="faqHeading">
+      <div class="section-head-center">
+        <h2 class="section-heading" id="faqHeading">FREQUENTLY ASKED</h2>
+        <p class="section-sub-mono">DEPLOYMENT &amp; SAFETY PROTOCOL</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>Are NEXUS ICON patches safe for modded singleplayer &amp; custom presets?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. Every build is scoped strictly to engine memory pools, shader caching, and frame-pacing overrides with clean rollback backups.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>How do I revert a patch back to stock settings?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Remove the dropped ASI/DLL hook and restore your original configuration file inside the root game directory.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>How quickly are day-one AAA crash patches published?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>Priority titles in the Coming Soon queue undergo automated frame-time telemetry runs within 24–48 hours of launch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dramatic Monochrome Slogan Banner -->
+    <section class="slogan-section reveal-on-scroll" aria-label="Slogan">
+      <div class="slogan-card">
+        <p class="slogan-kicker">NEXUS ICON // MANIFESTO</p>
+        <h2 class="slogan-text">
+          “JO DIYA HAMARE KHILAAF JALEGA VO BUJHA DIYA JAYEGA”
+        </h2>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Credit Line -->
+  <footer class="site-credit">
+    <span>Credit to :</span> <strong>@bernardowkkj</strong>
+  </footer>
+
+  <!-- Monochrome Patch Download Modal -->
+  <div class="modal-backdrop" id="downloadModalBackdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalGameTitle">
+      <div class="modal-header">
+        <h2 id="modalGameTitle">Game Patch</h2>
+        <button class="modal-close" id="closeDownloadModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-note" id="modalGameNote">Ready to download verified package.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="cancelModalBtn">Close</button>
+          <button type="button" class="btn-download-modal" id="modalDownloadBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
